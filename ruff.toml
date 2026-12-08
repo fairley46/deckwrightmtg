@@ -1,0 +1,97 @@
+# Per-file baseline for `ruff check --select E9,F`.
+# Each entry is a file that already had these findings when the tier-1 lint
+# layer was added. A code that is not listed still fails, including in these
+# files. The comment on an entry is why that file is baselined.
+
+[lint.per-file-ignores]
+# F541: two status lines are f-strings with no placeholders.
+# F841: `count` and `live_error` are assigned and never read.
+"deckwright/app.py" = ["F541", "F841"]
+
+# F401: `typing.Any` is imported and unused.
+# F402: the loop variable `curve` shadows the `curve` import.
+"deckwright/card_score.py" = ["F401", "F402"]
+
+# F401: `os` and `json` are imported and unused.
+# F541: two help lines are f-strings with no placeholders.
+"deckwright/check.py" = ["F401", "F541"]
+
+# F401: `json` is imported and unused.
+# F541: the deck-shape prefix is an f-string with no placeholders.
+"deckwright/christen.py" = ["F401", "F541"]
+
+# F401: `re` is imported and unused.
+"deckwright/edhrec_seed.py" = ["F401"]
+
+# F401: `pathlib` is imported and unused.
+"deckwright/precons.py" = ["F401"]
+
+# F401: `typing.Any` is imported and unused.
+"deckwright/strategy_steer.py" = ["F401"]
+
+# F841: `enabler`, `cards`, `maxima`, and `bool_seen` are assigned and never read.
+"scripts/audit_scoring_math.py" = ["F841"]
+
+# F841: `legal_total` and `legal_unknown` are assigned and never read.
+"scripts/build_commanders_kb.py" = ["F841"]
+
+# F401: `time` and `urllib.request` are imported and unused.
+"scripts/function_coverage.py" = ["F401"]
+
+# F401: `datetime` and `timezone` are imported and unused (`date` is used).
+"scripts/oracle_coverage.py" = ["F401"]
+
+# F541: two markdown table rows are f-strings with no placeholders.
+# F841: `gate_status` is assigned and never read.
+"scripts/print_wave_reeval.py" = ["F541", "F841"]
+
+# F541: an assertion label is an f-string with no placeholders.
+"tests/test_backrow_labels.py" = ["F541"]
+
+# F401: `AsyncMock` is imported and unused (`patch` is used).
+"tests/test_behaviour_tags.py" = ["F401"]
+
+# F401: `commander_strategy` is imported inside a test and unused.
+"tests/test_candidate_c.py" = ["F401"]
+
+# F401: `json` is imported and unused.
+"tests/test_commander_fit.py" = ["F401"]
+
+# F401: `commander_strategy` is imported inside a test and unused.
+"tests/test_commander_strategy.py" = ["F401"]
+
+# F541: an assertion label is an f-string with no placeholders.
+# F823: `bad` is referenced before it is assigned.
+# F841: `slug_b` and `deck` are assigned and never read.
+"tests/test_deckwright.py" = ["F541", "F823", "F841"]
+
+# F401: `synergy` is imported and unused.
+"tests/test_expert_hei_bai_split.py" = ["F401"]
+
+# F401: `json` is imported and unused.
+"tests/test_green_isolation.py" = ["F401"]
+
+# F401: `json` is imported and unused.
+"tests/test_instrument_chat.py" = ["F401"]
+
+# F401: `synergy` is imported and unused.
+"tests/test_playstyles.py" = ["F401"]
+
+# F841: `blank` is assigned and never read.
+"tests/test_precon_upgrade.py" = ["F841"]
+
+# F841: `candidates` is assigned and never read.
+"tests/test_prompts.py" = ["F841"]
+
+# F541: an assertion label is an f-string with no placeholders.
+"tests/test_resolve.py" = ["F541"]
+
+# F401: `synergy` is imported and unused.
+"tests/test_saved_ask_instrument.py" = ["F401"]
+
+# F821: four assertions call `bad`, which is not defined in this file.
+# F841: `daxos` and `tribal` are assigned and never read.
+"tests/test_synergy.py" = ["F821", "F841"]
+
+# F841: `r` is assigned and never read.
+"tests/test_thesis_goldfish_honesty.py" = ["F841"]

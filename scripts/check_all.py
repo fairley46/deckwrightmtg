@@ -296,6 +296,29 @@ def run_node_check() -> Result:
     return Result("node_check", PASS, f"{len(js)} bytes", elapsed)
 
 
+def _ruff_bin() -> str | None:
+    # A venv python is a symlink. resolve() would leave this directory
+    # and look beside the base interpreter, where ruff is not installed.
+    sibling = Path(sys.executable).parent / "ruff"
+    if sibling.is_file():
+        return str(sibling)
+    return _which("ruff")
+
+
+def run_lint() -> Result:
+    """Syntax (E9) and pyflakes (F). Existing findings are listed in ruff.toml."""
+    t0 = time.monotonic()
+    ruff = _ruff_bin()
+    if not ruff:
+        return Result("lint", SKIP, "ruff not installed", 0.0)
+    proc = _run([ruff, "check", "--select", "E9,F", "."], timeout=120)
+    elapsed = time.monotonic() - t0
+    out = _combine_output(proc)
+    if proc.returncode != 0:
+        return Result("lint", FAIL, _tail(out), elapsed)
+    return Result("lint", PASS, _tail(out, 2), elapsed)
+
+
 def run_scryfall_gates() -> Result:
     t0 = time.monotonic()
     script = ROOT / "scripts" / "check_payoff_queries.py"
@@ -592,6 +615,7 @@ def _default_layers() -> list[Layer]:
         Layer("unit", 1, "offline unit suite", run_unit),
         Layer("perception", 1, "sim perception gate", run_perception),
         Layer("node_check", 1, "node --check on index.html script", run_node_check),
+        Layer("lint", 1, "ruff check --select E9,F", run_lint),
         Layer("scryfall_gates", 2, "payoff query live gate", run_scryfall_gates),
         Layer("playwright", 2, "layout at 1280/390", run_playwright),
         Layer("schemathesis", 2, "API property tests", run_schemathesis),

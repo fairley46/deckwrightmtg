@@ -58,7 +58,7 @@ def test_tier_selects_layers():
     t1 = [L.name for L in ca.layers_for(1)]
     t2 = [L.name for L in ca.layers_for(2)]
     t3 = [L.name for L in ca.layers_for(3)]
-    OFFLINE = ["conflict_markers", "unit", "perception", "node_check"]
+    OFFLINE = ["conflict_markers", "unit", "perception", "node_check", "lint"]
     NETWORK = ["scryfall_gates", "playwright", "schemathesis"]
     # e2e_flow is opt-in and deliberately NOT in the default tier 3.
     # The ship gate is differential + Forge; e2e re-walks the chain differential
@@ -83,6 +83,7 @@ def test_skip_fails_the_tier():
         "unit": lambda: _pass("unit"),
         "perception": lambda: _skip("perception", "invented skip"),
         "node_check": lambda: _pass("node_check"),
+        "lint": lambda: _pass("lint"),
     }
     buf = io.StringIO()
     with redirect_stdout(buf):
@@ -100,6 +101,7 @@ def test_fail_beats_skip_for_exit():
         "unit": lambda: _fail("unit", "assertion"),
         "perception": lambda: _skip("perception", "no tool"),
         "node_check": lambda: _pass("node_check"),
+        "lint": lambda: _pass("lint"),
     }
     buf = io.StringIO()
     with redirect_stdout(buf):
@@ -113,6 +115,7 @@ def test_all_pass_exit_zero():
         "unit": lambda: _pass("unit"),
         "perception": lambda: _pass("perception"),
         "node_check": lambda: _pass("node_check"),
+        "lint": lambda: _pass("lint"),
     }
     buf = io.StringIO()
     with redirect_stdout(buf):
@@ -125,12 +128,12 @@ def test_all_pass_exit_zero():
 def test_summary_lists_every_layer():
     print("\ncheck_all — summary covers the tier")
     runners = {n: (lambda n=n: _pass(n)) for n in
-               ["conflict_markers", "unit", "perception", "node_check"]}
+               ["conflict_markers", "unit", "perception", "node_check", "lint"]}
     buf = io.StringIO()
     with redirect_stdout(buf):
         ca.run_tier(1, runners=runners)
     out = buf.getvalue()
-    for name in ("unit", "perception", "node_check"):
+    for name in ("unit", "perception", "node_check", "lint"):
         eq(f"row for {name}", name in out, True)
 
 
