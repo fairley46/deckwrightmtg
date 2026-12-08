@@ -297,13 +297,12 @@ def run_node_check() -> Result:
 
 
 def _ruff_bin() -> str | None:
-    found = _which("ruff")
-    if found:
-        return found
-    sibling = Path(sys.executable).resolve().parent / "ruff"
+    # A venv python is a symlink. resolve() would leave this directory
+    # and look beside the base interpreter, where ruff is not installed.
+    sibling = Path(sys.executable).parent / "ruff"
     if sibling.is_file():
         return str(sibling)
-    return None
+    return _which("ruff")
 
 
 def run_lint() -> Result:
