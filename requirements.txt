@@ -5,7 +5,7 @@
 
 anthropic>=2.15.0,<3.0   # tested 1.15.0
 fastapi>=0.165.0,<1.0    # tested 0.143.3
-uvicorn>=0.54.0,<1.0     # tested 0.54.0
+uvicorn>=0.55.0,<1.0     # tested 0.54.0
 httpx>=0.28.1,<1.0       # tested 0.28.1
 
 # Transitive, listed so a break can be traced without a lock file:
