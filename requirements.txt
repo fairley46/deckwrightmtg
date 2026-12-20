@@ -12,4 +12,4 @@ httpx>=0.28.1,<1.0       # tested 0.28.1
 #   pydantic 2.14.1 · starlette 1.8.0
 
 # Tier-1 lint layer. Exact pin: the ruff.toml baseline was taken on this version.
-ruff==0.17.6
+ruff==0.17.7
